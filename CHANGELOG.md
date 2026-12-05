@@ -6,6 +6,12 @@ as appropriate. The package's `0.1.0` version is not a claim of a tagged release
 
 ## Unreleased
 
+### 2026-12-05
+
+#### Added
+
+- Add a standalone profile route example for a conversation about review feedback, including the follow-up timeout.
+
 ### 2026-11-26
 
 #### Changed
