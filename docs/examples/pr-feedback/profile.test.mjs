@@ -41,3 +41,13 @@ test("a valid session sends its user ID to the upstream service", async () => {
   assert.equal(await route.request({ userId: "demo-user" }), 200);
   assert.equal(route.calls[0].url.searchParams.get("userId"), "demo-user");
 });
+
+test("the upstream call receives a three-second deadline", async (t) => {
+  const { signal } = new AbortController();
+  const timeout = t.mock.method(AbortSignal, "timeout", () => signal);
+  const route = profileRoute();
+  await route.request({ userId: "demo-user" });
+  assert.equal(timeout.mock.callCount(), 1);
+  assert.deepEqual(timeout.mock.calls[0].arguments, [3000]);
+  assert.equal(route.calls[0].options.signal, signal);
+});
